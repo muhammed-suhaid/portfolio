@@ -20,7 +20,7 @@ export function SectionTitle({ index, children }: { index: string; children: Rea
   return (
     <Reveal className="mb-12">
       <p className="label text-accent mb-3">{index}</p>
-      <h2 className="display text-5xl md:text-7xl">{children}</h2>
+      <h2 className="display text-4xl md:text-5xl">{children}</h2>
     </Reveal>
   )
 }

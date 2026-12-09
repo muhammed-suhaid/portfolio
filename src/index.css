@@ -3,11 +3,11 @@
 /* THEME — change the accent colour here (see EDITING.md) */
 @theme {
   --color-bg: #080808;
-  --color-ink: #f2f0e9;
+  --color-ink: #e6e4dd;
   --color-accent: #b9ff8a;
   --color-muted: #8a8a85;
   --color-line: #1f1f1d;
-  --font-display: "Archivo", "Arial Black", sans-serif;
+  --font-display: "Manrope", "Inter", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
@@ -15,8 +15,19 @@
 html { scroll-behavior: smooth; background: var(--color-bg); }
 body { margin: 0; background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 ::selection { background: var(--color-accent); color: #080808; }
-.display { font-family: var(--font-display); font-style: normal; font-weight: 900; letter-spacing: -0.03em; line-height: 0.92; }
-.label { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+.label { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .glow { box-shadow: 0 0 60px -10px rgb(185 255 138 / 0.35); }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* Skills marquee */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 40s linear infinite; }
+.marquee-reverse { animation-direction: reverse; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+/* Italic serif accent words in headings (e.g. "Suhaid.") with a soft green gradient */
+.accent-serif { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: 0; padding-right: 0.08em;
+  background: linear-gradient(90deg, #e2ffd0, #b9ff8a 45%, #6fdc9f); -webkit-background-clip: text; background-clip: text; color: transparent; }

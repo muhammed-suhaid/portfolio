@@ -9,3 +9,9 @@ export const ICONS: Record<string, React.ReactNode> = {
   android: <><path d="M6 10a6 6 0 0 1 12 0Z" /><path d="M6 10.5h12V18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1ZM8.5 4.5l1.2 2M15.5 4.5l-1.2 2M10 7.8h.01M14 7.8h.01" /></>,
   appstore: <><circle cx="12" cy="12" r="10" /><path d="M12 5.5 17 17M12 5.5 7 17M8.5 13.5h7M7 17.5h10" /></>,
 }
+
+// Finds the icon for a skill name, e.g. "Android Studio" -> android, "Firebase" -> firebase.
+export const iconFor = (name: string) => {
+  const n = name.toLowerCase()
+  return Object.keys(ICONS).find((k) => k !== 'code' && n.includes(k === 'appstore' ? 'app store' : k))
+}

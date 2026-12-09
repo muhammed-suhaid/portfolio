@@ -3,8 +3,8 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 
 const links = [
-  ['Home', 'home'], ['About', 'about'], ['Work', 'work'],
-  ['Journey', 'journey'], ['Stack', 'stack'], ['Contact', 'contact'],
+  ['Home', 'home'], ['About', 'about'], ['Journey', 'journey'],
+  ['Work', 'work'], ['Stack', 'stack'], ['Contact', 'contact'],
 ] as const
 
 export default function Nav() {
@@ -31,7 +31,7 @@ export default function Nav() {
         <div className="fixed inset-0 bg-bg z-50 flex flex-col items-center justify-center gap-6">
           <button className="absolute top-5 right-6 label" onClick={() => setOpen(false)}>Close</button>
           {links.map(([l, id]) => (
-            <button key={id} onClick={() => go(id)} className="display text-5xl hover:text-accent">{l}</button>
+            <button key={id} onClick={() => go(id)} className="display text-4xl hover:text-accent">{l}</button>
           ))}
         </div>
       )}

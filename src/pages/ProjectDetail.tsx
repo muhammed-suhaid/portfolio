@@ -20,7 +20,7 @@ export default function ProjectDetail() {
     <motion.article initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="px-6 md:px-10 pt-28 pb-20 max-w-5xl mx-auto">
       <Link to="/" className="label text-muted hover:text-accent">← Back</Link>
       <span className="block label text-accent mt-10">{typeLabel(p.type)}</span>
-      <h1 className="display text-6xl md:text-9xl mt-3">{p.title}</h1>
+      <h1 className="display text-5xl md:text-7xl mt-3">{p.title}</h1>
       <p className="text-xl text-ink/80 mt-6 max-w-2xl">{p.summary}</p>
 
       {p.images.length > 0 && <div className="mt-12"><Gallery slug={p.slug} images={p.images} /></div>}

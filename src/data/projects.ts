@@ -11,6 +11,7 @@
 //   images:   file names in /public/projects/<slug>/ (leave [] to hide the screenshot carousel)
 //   before / after: optional two image names to enable the before/after slider
 //   links:    { github?, playStore?, live? }
+//   deployed: optional, where the app is live (e.g. 'Google Play Store')
 //   credits: optional list of { text, label, url } to credit work that is not yours (designs, videos...)
 //
 // NOTE: texts below are drafts based on your plan — replace with README content.
@@ -34,6 +35,7 @@ export type Project = {
   before?: string
   after?: string
   links: { github?: string; playStore?: string; live?: string }
+  deployed?: string // where it is live, e.g. "Google Play Store". Shown as a "Live" tag on cards and counted in the at-a-glance numbers
   credits?: { text: string; label: string; url: string }[] // shown in a Credits box on the page
 }
 
@@ -41,6 +43,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: 'vscope',
+    deployed: 'Google Play Store: initial release and new versions',
     title: 'VScope',
     type: 'company',
     platform: 'mobile',
@@ -63,10 +66,11 @@ export const projects: Project[] = [
     challenges: "Moving notifications from polling to SignalR events, and avoiding unnecessary data-fetching by passing the required user and conversation IDs directly to chat and notification APIs.",
     videoUrl: '',
     images: [],
-    links: {},
+    links: { playStore: 'https://play.google.com/store/apps/details?id=in.pomodore.vscopehq' },
   },
   {
     slug: 'pomodore',
+    deployed: 'Google Play Store: maintained versions of the mobile app',
     title: 'Pomodore App',
     type: 'company',
     platform: 'both',
@@ -83,7 +87,7 @@ export const projects: Project[] = [
     stack: ['React', 'TypeScript', 'Flutter', 'Dart', 'SignalR'],
     videoUrl: '',
     images: [],
-    links: {},
+    links: { playStore: 'https://play.google.com/store/apps/details?id=in.pomodore.pomodore_mob' },
   },
   {
     slug: 'lumie',
