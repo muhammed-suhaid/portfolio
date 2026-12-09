@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+/* THEME — change the accent colour here (see EDITING.md) */
+@theme {
+  --color-bg: #080808;
+  --color-ink: #f2f0e9;
+  --color-accent: #b9ff8a;
+  --color-muted: #8a8a85;
+  --color-line: #1f1f1d;
+  --font-display: "Archivo", "Arial Black", sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html { scroll-behavior: smooth; background: var(--color-bg); }
+body { margin: 0; background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--color-accent); color: #080808; }
+.display { font-family: var(--font-display); font-style: normal; font-weight: 900; letter-spacing: -0.03em; line-height: 0.92; }
+.label { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.glow { box-shadow: 0 0 60px -10px rgb(185 255 138 / 0.35); }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
